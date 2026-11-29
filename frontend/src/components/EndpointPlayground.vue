@@ -882,6 +882,7 @@ function formatBytes(bytes: number): string {
 
 .kv-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -893,12 +894,14 @@ function formatBytes(bytes: number): string {
 
 .kv-key {
   flex: 1;
+  min-width: min(100%, 120px);
   padding: 0.35rem 0.6rem;
   font-size: 0.8125rem;
 }
 
 .kv-val {
   flex: 2;
+  min-width: min(100%, 140px);
   padding: 0.35rem 0.6rem;
   font-size: 0.8125rem;
 }

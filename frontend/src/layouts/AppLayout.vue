@@ -62,7 +62,8 @@ function logout() {
 .app-layout {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   background: var(--bg-app, #09090b);
   color: var(--text-main, #f4f4f7);
 }
@@ -71,8 +72,9 @@ function logout() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.75rem;
-  height: 60px;
+  gap: 0.75rem;
+  padding: 0 clamp(0.75rem, 3vw, 1.75rem);
+  min-height: 60px;
   background: var(--bg-surface, #121217);
   border-bottom: 1px solid var(--border-subtle, #22222e);
   position: sticky;
