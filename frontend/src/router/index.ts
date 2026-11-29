@@ -1,5 +1,8 @@
+import { ref } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+
+export const isNavigating = ref(false)
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -58,6 +61,7 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach((to) => {
+  isNavigating.value = true
   const authStore = useAuthStore()
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
@@ -70,8 +74,13 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
+  isNavigating.value = false
   const title = (to.meta.title as string) || ''
   document.title = title ? `${title} • MockEase` : 'MockEase'
+})
+
+router.onError(() => {
+  isNavigating.value = false
 })
 
 export default router
