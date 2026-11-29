@@ -361,8 +361,10 @@ body {
 
 .wb-pane-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.55rem 0.9rem;
   font-size: 0.7rem;
   color: var(--wb-muted);
@@ -392,6 +394,7 @@ body {
 
 .wb-log-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
@@ -470,6 +473,7 @@ body {
 
 .wb-gen-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -497,9 +501,10 @@ body {
 }
 
 .wb-cli-text {
+  min-width: 0;
+  flex: 1;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-x: auto;
 }
 
 .wb-deploy-grid {
@@ -579,4 +584,15 @@ body {
   .wb-hide-sm {
     display: none;
   }
+  .wb-btn,
+  .wb-icon-btn,
+  .wb-route-btn,
+  .wb-seg-btn {
+    min-height: 44px;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
 }
