@@ -675,15 +675,17 @@ async function handleImportIntoApp(data: { spec: string }) {
 .workspace {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 60px);
+  min-height: calc(100dvh - 60px);
+  height: calc(100dvh - 60px);
   background: var(--bg-app, #09090b);
   color: var(--text-main, #f4f4f7);
 }
 
 .topbar-right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .dropdown-wrapper {
@@ -764,17 +766,21 @@ async function handleImportIntoApp(data: { spec: string }) {
 
 .workspace__topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.75rem;
+  gap: 0.75rem;
+  padding: 0.75rem clamp(0.75rem, 3vw, 1.75rem);
   background: var(--bg-surface, #121217);
   border-bottom: 1px solid var(--border-subtle, #22222e);
 }
 
 .topbar-left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
+  min-width: 0;
 }
 
 .back-link {
@@ -808,9 +814,26 @@ async function handleImportIntoApp(data: { spec: string }) {
 
 .workspace__grid {
   display: grid;
-  grid-template-columns: 240px 300px 1fr;
+  grid-template-columns: 240px 300px minmax(0, 1fr);
   flex: 1;
   overflow: hidden;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    height: auto;
+    min-height: calc(100dvh - 60px);
+  }
+  .workspace__grid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .sidebar-col, .endpoints-col {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle, #22222e);
+    max-height: 260px;
+  }
 }
 
 .sidebar-col, .endpoints-col {
@@ -908,24 +931,28 @@ async function handleImportIntoApp(data: { spec: string }) {
 
 .detail-path-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
 }
 
 .method-pill-large {
-  font-size: 1.125rem;
+  font-size: clamp(0.95rem, 2vw, 1.125rem);
   font-weight: 800;
   font-family: monospace;
 }
 
 .detail-path {
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
   font-weight: 600;
   font-family: monospace;
+  word-break: break-all;
 }
 
 .detail-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -936,6 +963,7 @@ async function handleImportIntoApp(data: { spec: string }) {
   border-radius: 8px;
   padding: 0.625rem 1rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
@@ -950,10 +978,13 @@ async function handleImportIntoApp(data: { spec: string }) {
   color: var(--success, #10b981);
   font-family: monospace;
   font-size: 0.875rem;
+  word-break: break-all;
+  min-width: 0;
 }
 
 .tab-bar {
   display: flex;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--border-subtle, #22222e);
   margin-bottom: 1.5rem;
   gap: 0.5rem;
@@ -1067,11 +1098,12 @@ async function handleImportIntoApp(data: { spec: string }) {
 
 .form-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
-.flex-1 { flex: 1; }
-.flex-2 { flex: 2; }
+.flex-1 { flex: 1; min-width: min(100%, 160px); }
+.flex-2 { flex: 2; min-width: min(100%, 200px); }
 
 .form-group {
   display: flex;

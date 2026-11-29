@@ -276,13 +276,14 @@ async function confirmDelete() {
 
 <style scoped>
 .dashboard {
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.875rem, 3vw, 1.5rem);
 }
 
 .dashboard__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1.5rem;
@@ -291,13 +292,16 @@ async function confirmDelete() {
 
 .dashboard__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
 
 .empty-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
@@ -346,7 +350,7 @@ async function confirmDelete() {
 
 .apps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -465,6 +469,7 @@ async function confirmDelete() {
 .modal-backdrop {
   position: fixed;
   inset: 0;
+  padding: 1rem;
   background: rgba(0, 0, 0, 0.65);
   display: flex;
   align-items: center;
@@ -476,9 +481,11 @@ async function confirmDelete() {
   background: var(--bg-surface, #18181c);
   border: 1px solid var(--border-subtle, #2a2a35);
   border-radius: 12px;
-  padding: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
   width: 100%;
   max-width: 460px;
+  max-height: 90dvh;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
 }
 
