@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <path d="M8 16h10a7 7 0 0 1 7 7v4m0 10v4a7 7 0 0 1-7 7H8m0-32v32" stroke="#A78BFA" stroke-linecap="round" stroke-width="2.5"/>
+  <path d="M25 27h13m-13 10h13m-6-10v10" stroke="#C4B5FD" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="25" cy="27" r="3" fill="#F97316"/>
+  <circle cx="38" cy="37" r="3" fill="#A78BFA"/>
+  <rect x="40" y="18" width="16" height="26" rx="3" fill="#F5F3FF" stroke="#A78BFA" stroke-width="2"/>
+  <path d="m44 27 3-3 3 3m-6 8 3 3 3-3" stroke="#C4B5FD" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  <text x="68" y="38" fill="#EDE9FE" font-family="monospace" font-size="25" font-weight="700" letter-spacing="-1.4">MockEase</text>
+  <text x="70" y="52" fill="#C4B5FD" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1.2">FAKE API · REAL FLOW</text>
+</svg>
