@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth'
 import { useRouter } from 'vue-router'
-import AppLogo from '@/components/AppLogo.vue'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 
 const authStore = useAuthStore()
@@ -18,8 +17,13 @@ function logout() {
     <header class="app-header">
       <div class="app-header__brand">
         <RouterLink to="/" class="brand-link">
-          <AppLogo :size="30" />
-          <span class="brand-name">MockEase</span>
+          <img
+            src="/brands/mockease-dark.svg"
+            alt="MockEase"
+            width="175"
+            height="40"
+            class="brand-wordmark"
+          />
         </RouterLink>
       </div>
       <div class="app-header__actions">
@@ -87,18 +91,17 @@ function logout() {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
   text-decoration: none;
   color: inherit;
 }
 
-.brand-name {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--text-main, #f4f4f7) 0%, var(--primary, #7c3aed) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: -0.025em;
-  transition: background var(--transition-normal, 0.25s ease);
+.brand-wordmark {
+  display: block;
+  width: clamp(7rem, 38vw, 155px);
+  max-width: 100%;
+  height: auto;
 }
 
 .app-header__actions {

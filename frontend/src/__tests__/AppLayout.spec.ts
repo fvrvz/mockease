@@ -18,7 +18,7 @@ describe('AppLayout', () => {
     localStorage.clear()
   })
 
-  it('renders the header with brand logo, brand name, and theme controls', () => {
+  it('renders the header with the brand wordmark and theme controls', () => {
     const authStore = useAuthStore()
     authStore.user = {
       id: 'user-1',
@@ -39,12 +39,10 @@ describe('AppLayout', () => {
       },
     })
 
-    const brandName = wrapper.find('.brand-name')
-    expect(brandName.exists()).toBe(true)
-    expect(brandName.text()).toBe('MockEase')
-
-    const brandLogo = wrapper.findComponent({ name: 'AppLogo' })
+    const brandLogo = wrapper.find('.brand-wordmark')
     expect(brandLogo.exists()).toBe(true)
+    expect(brandLogo.attributes('src')).toBeTruthy()
+    expect(brandLogo.attributes('alt')).toBe('MockEase')
 
     const themeSwitcher = wrapper.findComponent({ name: 'ThemeSwitcher' })
     expect(themeSwitcher.exists()).toBe(true)

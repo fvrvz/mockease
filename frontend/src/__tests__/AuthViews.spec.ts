@@ -30,7 +30,7 @@ describe('Auth Views', () => {
         },
       })
 
-      expect(wrapper.text()).toContain('MockEase')
+      expect(wrapper.find('img[alt="MockEase"]').exists()).toBe(true)
       expect(wrapper.text()).toContain('Sign in to your account')
 
       const emailInput = wrapper.find('input[type="email"]')

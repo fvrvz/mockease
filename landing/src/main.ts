@@ -36,12 +36,17 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
 
 // Theme toggle with Lucide icons
 const themeBtn = document.getElementById('wb-theme-btn');
+const brandWordmark = document.querySelector<HTMLImageElement>('.wb-brand-wordmark');
 const renderThemeIcon = (): void => {
-  if (!themeBtn) return;
   const theme = document.documentElement.getAttribute('data-theme') ?? 'dark';
-  themeBtn.innerHTML = '';
-  const icon = createElement(theme === 'dark' ? Sun : Moon, { width: 15, height: 15 });
-  themeBtn.appendChild(icon);
+  if (brandWordmark) {
+    brandWordmark.src = theme === 'dark' ? '/brands/mockease-dark.svg' : '/brands/mockease.svg';
+  }
+  if (themeBtn) {
+    themeBtn.innerHTML = '';
+    const icon = createElement(theme === 'dark' ? Sun : Moon, { width: 15, height: 15 });
+    themeBtn.appendChild(icon);
+  }
 };
 
 renderThemeIcon();
