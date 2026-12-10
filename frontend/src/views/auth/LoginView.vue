@@ -2,7 +2,6 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import AppLogo from '@/components/AppLogo.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -31,8 +30,14 @@ async function handleLogin() {
   <div class="auth-page">
     <div class="auth-card">
       <div class="auth-card__header">
-        <AppLogo :size="48" class="auth-logo" />
-        <h1 class="auth-title">MockEase</h1>
+        <h1 class="auth-title">
+          <img
+            src="/brands/mockease-dark.svg"
+            alt="MockEase"
+            width="210"
+            height="48"
+          />
+        </h1>
         <p class="auth-subtitle">Sign in to your account</p>
       </div>
 
@@ -123,8 +128,11 @@ async function handleLogin() {
   align-items: center;
 }
 
-.auth-logo {
-  margin-bottom: 0.875rem;
+.auth-title img {
+  display: block;
+  width: clamp(8rem, 60vw, 12rem);
+  max-width: 100%;
+  height: auto;
 }
 
 .auth-title {
