@@ -37,10 +37,14 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
 // Theme toggle with Lucide icons
 const themeBtn = document.getElementById('wb-theme-btn');
 const brandWordmark = document.querySelector<HTMLImageElement>('.wb-brand-wordmark');
+const faysoLogo = document.getElementById('wb-fayso-logo') as HTMLImageElement | null;
 const renderThemeIcon = (): void => {
   const theme = document.documentElement.getAttribute('data-theme') ?? 'dark';
   if (brandWordmark) {
     brandWordmark.src = theme === 'dark' ? '/brands/mockease-dark.svg' : '/brands/mockease.svg';
+  }
+  if (faysoLogo) {
+    faysoLogo.src = theme === 'dark' ? '/fayso-logo-dark.svg' : '/fayso-logo-light.svg';
   }
   if (themeBtn) {
     themeBtn.innerHTML = '';

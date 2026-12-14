@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
+import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const themeStore = useThemeStore()
+
+const brandLogoSrc = computed(() =>
+  themeStore.resolvedTheme === 'dark' ? '/brands/mockease-dark.svg' : '/brands/mockease.svg',
+)
 
 const form = reactive({
   email: '',
@@ -40,7 +46,7 @@ async function handleRegister() {
       <div class="auth-card__header">
         <h1 class="auth-title">
           <img
-            src="/brands/mockease-dark.svg"
+            :src="brandLogoSrc"
             alt="MockEase"
             width="210"
             height="48"
@@ -186,13 +192,7 @@ async function handleRegister() {
 }
 
 .auth-title {
-  font-size: 1.625rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--text-main, #f4f4f7) 0%, var(--primary, #7c3aed) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   margin: 0 0 0.25rem;
-  letter-spacing: -0.02em;
 }
 
 .auth-subtitle {

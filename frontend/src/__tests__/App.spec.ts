@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import AppLogo from '../components/AppLogo.vue'
 
 describe('AppLogo', () => {
-  it('renders SVG puzzle emblem properly with default props', () => {
+  it('renders SVG MockEase emblem properly with default props', () => {
     const wrapper = mount(AppLogo)
     expect(wrapper.find('svg').exists()).toBe(true)
     expect(wrapper.find('rect').exists()).toBe(true)
@@ -28,7 +28,7 @@ describe('AppLogo', () => {
     expect(root.attributes('style')).toContain('border-radius: 4px')
   })
 
-  it('binds dynamic theme CSS custom properties for gradients and plate fill', () => {
+  it('binds dynamic theme CSS custom properties for gradient and plate fill', () => {
     const wrapper = mount(AppLogo, {
       props: { size: 32 },
     })
@@ -43,22 +43,12 @@ describe('AppLogo', () => {
     expect(stops[0]?.attributes('stop-color')).toContain('var(--primary')
     expect(stops[1]?.attributes('stop-color')).toContain('var(--accent-indigo')
 
-    const radialGrad = wrapper.find('radialGradient')
-    expect(radialGrad.exists()).toBe(true)
-    const dotGlowId = radialGrad.attributes('id')
-    expect(dotGlowId).toMatch(/^dotGlow-/)
-
     const plate = wrapper.find('.logo-plate')
     expect(plate.exists()).toBe(true)
     expect(plate.attributes('fill')).toContain('var(--bg-surface-elevated')
 
-    // Puzzle emblem should reference the gradient ID
-    const emblem = wrapper.find('path')
-    expect(emblem.attributes('fill')).toBe(`url(#${gradId})`)
-
-    // Core dot should reference the radial dot glow ID
-    const coreDot = wrapper.find('circle')
-    expect(coreDot.attributes('fill')).toBe(`url(#${dotGlowId})`)
+    const borderRect = wrapper.findAll('rect')[1]
+    expect(borderRect?.attributes('stroke')).toBe(`url(#${gradId})`)
   })
 
   it('generates unique gradient IDs across multiple component instances', () => {
@@ -70,8 +60,7 @@ describe('AppLogo', () => {
 
     expect(firstGradId).toBeTruthy()
     expect(secondGradId).toBeTruthy()
-    // Separate instances have distinct IDs or stable valid identifiers
-    expect(first.find('path').attributes('fill')).toBe(`url(#${firstGradId})`)
-    expect(second.find('path').attributes('fill')).toBe(`url(#${secondGradId})`)
+    expect(first.findAll('rect')[1]?.attributes('stroke')).toBe(`url(#${firstGradId})`)
+    expect(second.findAll('rect')[1]?.attributes('stroke')).toBe(`url(#${secondGradId})`)
   })
 })
