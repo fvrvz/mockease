@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
 import { useRouter } from 'vue-router'
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue'
 
 const authStore = useAuthStore()
+const themeStore = useThemeStore()
 const router = useRouter()
+
+const brandLogoSrc = computed(() =>
+  themeStore.resolvedTheme === 'dark' ? '/brands/mockease-dark.svg' : '/brands/mockease.svg',
+)
 
 function logout() {
   authStore.logout()
@@ -18,7 +25,7 @@ function logout() {
       <div class="app-header__brand">
         <RouterLink to="/" class="brand-link">
           <img
-            src="/brands/mockease-dark.svg"
+            :src="brandLogoSrc"
             alt="MockEase"
             width="175"
             height="40"
